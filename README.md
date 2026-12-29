@@ -116,14 +116,67 @@ MPT 表在 `reserved` 分区起始（eMMC 偏移 `0x2400000`），不是 MBR。�
 
 ## 🚀 安装
 
-### 前置
+有两种刷法，任选一种：
+
+| 方式 | 需要 | 适合 |
+|---|---|---|
+| **A. 单文件 `.img`**（推荐） | Windows + [USB_Burning_Tool](https://github.com/dydydd/N1-ATV9/releases) | 只想刷机，不想装 Linux 工具链 |
+| **B. 分区包 + 脚本** | Linux + `bash`/`libusb` | 想看清每一步、或者要自己改镜像 |
+
+---
+
+### A. 一键烧录（单个 `N1-ATV9-v1.1.0.img`）
+
+镜像已经打包成 Amlogic 官方格式，USB_Burning_Tool 导入 → 点 Start → 短接进 Mask ROM 即可，
+全程约 3 分钟，**不需要 Linux、不需要 `update` 命令行**。
+
+| 项 | 值 |
+|---|---|
+| 文件 | `N1-ATV9-v1.1.0.img`（1,917,766,984 字节） |
+| SHA-256 | `bf42e338d2853481a3ff25a1ed9c9d35582e8834bb40729c21c104e087469245` |
+| 写入分区 | `bootloader`(原厂签名，逐字节相同)、`cache`=vendor、`env`、`misc`=内核+DTB、`system` |
+| 不动分区 | `boot`、`recovery`、`logo`、`tee`、`rsv`、`crypt`、`reserved`(MPT)、`data` |
+
+```text
+1. 装驱动：工具目录\Amlogic\USB_Burning_Tool\WorldCup_Device\InstallDriver.exe（管理员）
+2. 打开 USB_Burning_Tool → 文件 → 导入烧录包 → N1-ATV9-v1.1.0.img
+3. 取消勾选「擦除 bootloader」和「擦除 flash」
+4. 点「开始」，然后：拔电 → A-A 线接 靠近 HDMI 的 USB 口 → 短接主板背面两点 → 插电
+5. 工具显示「连接成功」后松开镊子，等 100% / 烧录成功
+6. 点停止 → 拔电 5 秒 → 插电冷启动（必须冷启动）
+```
+
+关键点：
+
+- 镜像里的 `DDR.USB` / `UBOOT.USB` 是**斐讯签名的**启动链，不是底包 s905x 的通用件。用别家的 img 会在 `Romcode/Initialize DDR` 卡住。
+- `bootloader` 这一项写的是原厂 4 MiB 签名镜像，与本机现有内容 SHA-256 完全相同（`47671dde…`），即使勾了「擦除 bootloader」也不会变砖。
+- `env` 里存着你的 MAC 与序列号。发布镜像用占位值（`AA:BB:CC:DD:EE:01` / `…:02` / `N1ATV9XXXXXXXXX`）避免撞 MAC。刷之前先备份、刷之后写回：
+
+```bash
+# 刷机前（原厂系统 adb 可用时）
+adb shell 'dd if=/dev/block/env bs=65536 count=1 2>/dev/null' > my-env.bin
+python3 scripts/set-env.py --in my-env.bin --print
+
+# 刷完之后写回自己的 MAC / 序列号
+python3 scripts/set-env.py --in images/env.bin \
+    --mac FC:7C:02:88:36:D7 --wifi FC:7C:02:88:36:D6 \
+    --serial SN1234567890123 --push
+```
+
+完整步骤、失败错误码对照、救砖命令见 **[docs/burn-img.md](docs/burn-img.md)**。
+
+---
+
+### B. 分区包 + 脚本
+
+#### 前置
 
 - 一台 Linux PC（脚本依赖 `bash`、`libusb`）
 - 一根 **USB 双公头线**
 - 一个能短接的东西（镊子 / 回形针）
 - 已下载 [Releases](https://github.com/dydydd/N1-ATV9/releases) 里的固件包
 
-### 1. 进 Mask ROM（USB 烧录模式）
+#### 1. 进 Mask ROM（USB 烧录模式）
 
 1. 拔掉 N1 电源，**双公头线保持连接**电脑和 N1 靠近 HDMI 的 USB 口
 2. 拆开底盖，找到主板背面两个短接点（见下方图片）
@@ -141,7 +194,7 @@ MPT 表在 `reserved` 分区起始（eMMC 偏移 `0x2400000`），不是 MBR。�
 lsusb | grep 1b8e        # 1b8e:c003
 ```
 
-### 2. 刷入
+#### 2. 刷入
 
 ```bash
 tar -I zstd -xf N1-ATV9-*.tar.zst
@@ -151,7 +204,7 @@ sudo bash scripts/flash_atv9.sh
 
 脚本会等待 `2-4-0-0`，自动加载 USB U-Boot，然后写入 `cache`(vendor)、`system`、`misc`(内核+DTB)、`env`(bootcmd)，**不碰 `bootloader` 和 `reserved`**。
 
-### 3. 冷启动（重要）
+#### 3. 冷启动（重要）
 
 ```text
 拔掉电源 → 等 3 秒 → 插回电源
@@ -159,7 +212,7 @@ sudo bash scripts/flash_atv9.sh
 
 ⚠️ **不要只做热复位**。从 Mask ROM 热复位可能仍停在 Mask ROM。必须彻底断电再上电。
 
-### 4. 验证
+#### 4. 验证
 
 ```bash
 adb devices -l

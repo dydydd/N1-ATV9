@@ -2,6 +2,40 @@
 
 本项目遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [1.1.0] — 2026-12-29
+
+单文件烧录镜像。不用 Linux、不用 `update` 命令，USB_Burning_Tool 导入 `N1-ATV9-v1.1.0.img`
+点 Start 即可刷完。
+
+### Added
+
+- **`N1-ATV9-v1.1.0.img`**（1,917,766,984 B，`bf42e338…`）：Amlogic `AMLIMAGE` v2 格式，
+  含 `bootloader` / `cache`(vendor) / `env` / `misc` / `system` 五项，`ampack verify` 通过
+- **斐讯签名 USB 启动链**：`DDR.USB` = `u-boot.bin.encrypt.usb.bl2`（48 KiB），
+  `UBOOT.USB` = `u-boot.bin.encrypt.usb.tpl`（补零到 768 KiB）。N1 开了安全启动，
+  Mask ROM 只认斐讯签名 BL2，通用 s905x 底包的 DDR.USB 会在 `Romcode/Initialize DDR` 失败
+- **`meson1.dtb`**：按 `AML_` 容器格式（v2，count=1，载荷从 0x800 起、0xE000 对齐）
+  重新封装 `gxl_p230_2g_norepart.dtb`，替换底包里的 s905x 分区表描述
+- **`scripts/set-env.py`**：把发布镜像里的占位 MAC / 序列号替换成你自己设备的，支持
+  `--print` / `--out` / `--push`（`dd` 到 `/dev/block/env` + MD5 校验）/ `--display`
+- **`scripts/save-env.sh`**：刷机前备份 `env` 分区并打印 MAC、序列号
+- **`docs/burn-img.md`**：USB_Burning_Tool 全流程、镜像条目与偏移对照、错误码对照、救砖
+
+### Fixed
+
+| 问题 | 根因 | 修复 |
+|---|---|---|
+| 发布包 `vendor.img` 里能 grep 到真实蓝牙 MAC | 改文件时 ext4 旧数据块（block `0x7200`）未清零，`icheck` 确认该块已不在任何 inode 上 | 清零该空闲块，复检 `grep fc:7c:02:88:36` 命中数 0 |
+| `env.bin` 与实机 `bootargs` 不自洽 | 旧 env 用 `is.bestmode=false` / 576p，且缺 `active_slot` | 从实机 env 重建，仅替换 `serial`/`usid`/`mac`/`ethaddr`/`mac_wifi` 为占位值，`bootcmd`/`initargs`/`storeargs` 与实机逐字节一致 |
+| 镜像 `meson1.dtb` 还是 s905x 的 | 首次打包直接复用了底包文件 | 换成 p230 容器 |
+
+### Changed
+
+| 文件 | 旧 SHA-256 | 新 SHA-256 |
+|---|---|---|
+| `images/vendor.img` | `0b71feb5…` | `39b2c3e171a920b1d81f5e79ff19485fc440f0d818d23746355ea01173becc49` |
+| `images/env.bin` | `4eb69f0b…` | `dff3f6533ccd09c3…`（占位 MAC / 序列号） |
+
 ## [1.0.0] — 2026-12-29
 
 首个可用版本。斐讯 N1 运行原生 Android TV 9，冷启动验证通过，硬解与网络全通。
