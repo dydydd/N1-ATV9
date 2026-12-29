@@ -9,7 +9,7 @@
 |---|---|
 | 文件名 | `N1-ATV9-v1.1.0.img` |
 | 大小 | 1,917,766,984 字节（1.79 GiB） |
-| SHA-256 | `bf42e338d2853481a3ff25a1ed9c9d35582e8834bb40729c21c104e087469245` |
+| SHA-256 | `fd1b4ca8e0db88d626523a4864069359c12ee472b3a7105d384564d06ff18d24` |
 | 镜像格式 | Amlogic `AMLIMAGE` v2（与官方固件同格式，`ampack verify` 通过） |
 | 适用机型 | 斐讯 N1 / Phicomm p230 / S905D / 2G+8G，**仅此机型** |
 
@@ -200,7 +200,9 @@ cd N1-ATV9-20261229/tools
 #    aml_sdc_burn.ini / platform.conf / meson1.dtb
 # 2) DDR.USB   = u-boot.bin.encrypt.usb.bl2  (48 KiB, 斐讯签名)
 #    UBOOT.USB = u-boot.bin.encrypt.usb.tpl  (619520 B，补零到 768 KiB)
-# 3) meson1.dtb = AML_ 容器（v2, count=1），载荷是 gxl_p230_2g_norepart.dtb
+# 3) meson1.dtb = AML_ 容器（v2, count=1），载荷是烧录专用 dtb：
+#    p230 设备树 + partitions 节点补 bootloader(4M) / reserved(64M) / env(8M)
+#    （运行时内核用的 misc 里那份 dtb 不动）
 # 4) aml_sdc_burn.ini 里 erase_bootloader=0 / erase_flash=0
 ampack pack upk N1-ATV9-v1.1.0.img --verify
 ```

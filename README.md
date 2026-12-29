@@ -133,7 +133,7 @@ MPT 表在 `reserved` 分区起始（eMMC 偏移 `0x2400000`），不是 MBR。�
 | 项 | 值 |
 |---|---|
 | 文件 | `N1-ATV9-v1.1.0.img`（1,917,766,984 字节） |
-| SHA-256 | `bf42e338d2853481a3ff25a1ed9c9d35582e8834bb40729c21c104e087469245` |
+| SHA-256 | `fd1b4ca8e0db88d626523a4864069359c12ee472b3a7105d384564d06ff18d24` |
 | 写入分区 | `bootloader`(原厂签名，逐字节相同)、`cache`=vendor、`env`、`misc`=内核+DTB、`system` |
 | 不动分区 | `boot`、`recovery`、`logo`、`tee`、`rsv`、`crypt`、`reserved`(MPT)、`data` |
 

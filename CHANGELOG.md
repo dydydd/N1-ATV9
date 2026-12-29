@@ -9,13 +9,16 @@
 
 ### Added
 
-- **`N1-ATV9-v1.1.0.img`**（1,917,766,984 B，`bf42e338…`）：Amlogic `AMLIMAGE` v2 格式，
+- **`N1-ATV9-v1.1.0.img`**（1,917,766,984 B，`fd1b4ca8…`）：Amlogic `AMLIMAGE` v2 格式，
   含 `bootloader` / `cache`(vendor) / `env` / `misc` / `system` 五项，`ampack verify` 通过
 - **斐讯签名 USB 启动链**：`DDR.USB` = `u-boot.bin.encrypt.usb.bl2`（48 KiB），
   `UBOOT.USB` = `u-boot.bin.encrypt.usb.tpl`（补零到 768 KiB）。N1 开了安全启动，
   Mask ROM 只认斐讯签名 BL2，通用 s905x 底包的 DDR.USB 会在 `Romcode/Initialize DDR` 失败
 - **`meson1.dtb`**：按 `AML_` 容器格式（v2，count=1，载荷从 0x800 起、0xE000 对齐）
   重新封装 `gxl_p230_2g_norepart.dtb`，替换底包里的 s905x 分区表描述
+- **烧录专用 dtb**：在 `partitions` 节点里补齐 `bootloader`(4 MiB) / `reserved`(64 MiB) / `env`(8 MiB)
+  三条（原 p230 设备树只有 10 条，没有 env 与 bootloader），让烧录工具能识别并写入这两个分区；
+  运行时内核用的 dtb（`misc` 里那份）**没有改动**
 - **`scripts/set-env.py`**：把发布镜像里的占位 MAC / 序列号替换成你自己设备的，支持
   `--print` / `--out` / `--push`（`dd` 到 `/dev/block/env` + MD5 校验）/ `--display`
 - **`scripts/save-env.sh`**：刷机前备份 `env` 分区并打印 MAC、序列号
