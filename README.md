@@ -157,8 +157,8 @@ MPT 表在 `reserved` 分区起始（eMMC 偏移 `0x2400000`），不是 MBR。�
 adb shell 'dd if=/dev/block/env bs=65536 count=1 2>/dev/null' > my-env.bin
 python3 scripts/set-env.py --in my-env.bin --print
 
-# 刷完之后写回自己的 MAC / 序列号
-python3 scripts/set-env.py --in images/env.bin \
+# 刷完之后写回自己的 MAC / 序列号（images/env.bin 来自固件包或本仓库解出的镜像）
+python3 scripts/set-env.py --in N1-ATV9-20261229/images/env.bin \
     --mac FC:7C:02:88:36:D7 --wifi FC:7C:02:88:36:D6 \
     --serial SN1234567890123 --push
 ```
