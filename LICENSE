@@ -1,0 +1,45 @@
+                    GNU GENERAL PUBLIC LICENSE
+                       Version 2, June 1991
+
+Copyright (C) 1989, 1991 Free Software Foundation, Inc.
+51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA
+
+Everyone is permitted to copy and distribute verbatim copies of this
+license document, but changing it is not allowed.
+
+------------------------------------------------------------------------
+
+This project is distributed under the terms of the GNU General Public
+License, version 2 (GPL-2.0).
+
+The full license text is available at:
+
+    https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
+
+and is also shipped with most GNU/Linux distributions under
+/usr/share/common-licenses/GPL-2.
+
+------------------------------------------------------------------------
+
+SPDX-License-Identifier: GPL-2.0-only
+
+Why GPL-2.0:
+
+  - The arm64 kernel modules in media64/ are derived from Amlogic's
+    media_modules source, which is published under GPL-2.0.
+  - The Mali Utgard kernel driver (vendor_amlogic_gpu) is GPL-2.0.
+  - The Broadcom dhd driver (bcmdhd) is "GPL and additional rights".
+  - The install/restore scripts and documentation are released under
+    the same terms for simplicity.
+
+------------------------------------------------------------------------
+
+NO WARRANTY
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+General Public License for more details.
+
+Flashing firmware carries a risk of rendering the device unusable.
+You are solely responsible for any damage to your hardware.

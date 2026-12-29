@@ -1,0 +1,11 @@
+# Bluetooth (BCM4345C0 / AP6255) - Amlogic N1
+# HCI transport runs inside libbt-vendor userspace over /dev/ttyS1 (uart_A).
+# No kernel hci0 / hci_uart module is used on this ROM.
+#
+# 蓝牙地址默认随机；如需固定为你设备的蓝牙 MAC（通常为机身贴纸 WiFi MAC 末位减 1）：
+#   adb shell setprop persist.service.bdroid.bdaddr aa:bb:cc:dd:ee:00
+# 下面的占位符请替换成你自己的地址后再取消注释。本固件发布包不含任何真实 MAC。
+
+on post-fs-data
+    # Keep the factory Bluetooth address stable across data wipes.
+    # setprop persist.service.bdroid.bdaddr aa:bb:cc:dd:ee:00

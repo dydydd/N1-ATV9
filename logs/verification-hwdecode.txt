@@ -1,0 +1,61 @@
+===== 2026-12-29 19:38:23 CST =====
+--- kernel
+Linux localhost 4.9.113 #2 SMP PREEMPT Tue Dec 29 15:39:59 CST 2026 armv8l
+--- abi
+armeabi-v7a,armeabi
+abilist64=
+
+--- boot_fw
+[    6.124239] load firmware size : 76288, Name : video/h264_enc.bin.
+[    6.124263] start to parse fw package.
+[    6.124277] the fw pack ver v0.0.0 is too lower.
+[    6.124983] Try to load video/video_ucode.bin  ...
+[    6.132593] load firmware size : 885760, Name : video/video_ucode.bin.
+[    6.132751] start to parse fw package.
+[    6.194836] amvdec_h264 module init
+[    6.225723] amvdec_h265 module init
+[    6.289447] vpu_init
+[    6.289454] The chip is not support hevc encoder
+--- media_modules
+amvdec_vp9            159744  0 
+amvdec_mmpeg4          20480  0 
+amvdec_mpeg4           61440  0 
+amvdec_mpeg12         110592  0 
+amvdec_mmjpeg          20480  0 
+amvdec_mjpeg           40960  0 
+amvdec_h265           122880  0 
+amvdec_h264mvc         57344  0 
+amvdec_mh264          139264  0 
+amvdec_h264           131072  0 
+stream_input          167936  11 encoder,amvdec_vp9,amvdec_mmpeg4,amvdec_mpeg4,amvdec_mpeg12,amvdec_mmjpeg,amvdec_mjpeg,amvdec_h265,amvdec_h264mvc,amvdec_mh264,amvdec_h264
+decoder_common        114688  12 encoder,amvdec_vp9,amvdec_mmpeg4,amvdec_mpeg4,amvdec_mpeg12,amvdec_mmjpeg,amvdec_mjpeg,amvdec_h265,amvdec_h264mvc,amvdec_mh264,amvdec_h264,stream_input
+firmware               28672  13 encoder,amvdec_vp9,amvdec_mmpeg4,amvdec_mpeg4,amvdec_mpeg12,amvdec_mmjpeg,amvdec_mjpeg,amvdec_h265,amvdec_h264mvc,amvdec_mh264,amvdec_h264,stream_input,decoder_common
+media_clock            36864  8 encoder,amvdec_vp9,amvdec_mpeg12,amvdec_h265,amvdec_mh264,amvdec_h264,stream_input,decoder_common
+--- Gallery H264 (hardware) ---
+12-29 19:37:59.091  2950  4736 I OmxVideoDecoder: Component Name OMX.amlogic.avc.decoder.awesome, width 1280, height 720
+12-29 19:37:59.096  2950  4736 I OmxVideoDecoder: Component Name OMX.amlogic.avc.decoder.awesome, width 1280, height 720
+12-29 19:37:59.101  2950  4736 I OmxVideoDecoder: Component Name OMX.amlogic.avc.decoder.awesome, width 1280, height 720
+12-29 19:37:59.106  2950  4736 I OmxVideoDecoder: Component Name OMX.amlogic.avc.decoder.awesome, width 1280, height 720
+12-29 19:37:59.111  2950  4736 I OmxVideoDecoder: Component Name OMX.amlogic.avc.decoder.awesome, width 1280, height 720
+12-29 19:37:59.180  2950  4736 I OmxVideoDecoder: Component Name OMX.amlogic.avc.decoder.awesome, width 1280, height 720
+--- Gallery HEVC (hardware) ---
+12-29 19:38:03.952  2950  2990 I OmxVideoDecoder: Component Name OMX.amlogic.hevc.decoder.awesome, width 1920, height 1080
+12-29 19:38:03.957  2950  2990 I OmxVideoDecoder: Component Name OMX.amlogic.hevc.decoder.awesome, width 1920, height 1080
+12-29 19:38:03.963  2950  2990 I OmxVideoDecoder: Component Name OMX.amlogic.hevc.decoder.awesome, width 1920, height 1080
+12-29 19:38:03.968  2950  2990 I OmxVideoDecoder: Component Name OMX.amlogic.hevc.decoder.awesome, width 1920, height 1080
+12-29 19:38:03.973  2950  2990 I OmxVideoDecoder: Component Name OMX.amlogic.hevc.decoder.awesome, width 1920, height 1080
+12-29 19:38:04.028  2950  2990 I OmxVideoDecoder: Component Name OMX.amlogic.hevc.decoder.awesome, width 1920, height 1080
+--- IPTV (hardware) ---
+12-29 19:38:12.395  2950  2950 I OmxVideoDecoder: Component Name OMX.amlogic.hevc.decoder.awesome, width 1920, height 1080
+12-29 19:38:12.400  2950  2950 I OmxVideoDecoder: Component Name OMX.amlogic.hevc.decoder.awesome, width 1920, height 1080
+12-29 19:38:12.405  2950  2950 I OmxVideoDecoder: Component Name OMX.amlogic.hevc.decoder.awesome, width 1920, height 1080
+12-29 19:38:12.410  2950  2950 I OmxVideoDecoder: Component Name OMX.amlogic.hevc.decoder.awesome, width 1920, height 1080
+12-29 19:38:12.414  2950  2950 I OmxVideoDecoder: Component Name OMX.amlogic.hevc.decoder.awesome, width 1920, height 1080
+12-29 19:38:12.419  2950  2950 I OmxVideoDecoder: Component Name OMX.amlogic.hevc.decoder.awesome, width 1920, height 1080
+12-29 19:38:12.425  5694  5694 D EventLogger: videoDecoderInitialized [eventTime=3.87, mediaPos=0.00, window=0, period=0, OMX.amlogic.hevc.decoder.awesome]
+12-29 19:38:12.601  2950  2950 I OmxVideoDecoder: Component Name OMX.amlogic.hevc.decoder.awesome, width 1920, height 1080
+--- host adb ---
+List of devices attached
+CAQDB3XXXXXXXXXX        device usb:3-1 product:franklin model:S905X device:franklin transport_id:23
+192.168.1.100:5555      device product:franklin model:S905X device:franklin transport_id:22
+

@@ -1,0 +1,33 @@
+===== 2026-12-29 21:23:27 CST =====
+--- system ---
+4.9.113
+28
+tv,nosdcard
+1
+--- audio policy (HDMI default) ---
+            <attachedDevices>
+                <item>HDMI Out</item>
+                <item>Speaker</item>
+                <item>Built-In Mic</item>
+                <item>Built-In Back Mic</item>
+            </attachedDevices>
+            <defaultOutputDevice>HDMI Out</defaultOutputDevice>
+        “defaultOutputDevice”: device to be used by default when no policy rule applies
+  Output device: 0x400 (AUDIO_DEVICE_OUT_AUX_DIGITAL|AUDIO_DEVICE_OUT_HDMI)
+--- wifi (verified earlier this session) ---
+mWifiInfo SSID: <unknown ssid>, BSSID: <none>, MAC: 00:90:4c:c5:12:38, Supplicant state: DISCONNECTED, RSSI: -127, Link speed: -1Mbps, Frequency: -1MHz, Net ID: -1, Metered hint: false, score: 0
+eth0:     inet 192.168.1.100/24 brd 192.168.1.255 scope global eth0
+wlan0: 
+--- bluetooth ---
+running
+aa:bb:cc:dd:ee:00
+--- media/OMX ---
+running
+18
+--- UX: default home & disabled components ---
+com.google.android.tvlauncher/.MainActivity
+package:com.hisight.mslauncher
+  mCurrentFocus=Window{6064464 u0 com.android.settings/com.android.settings.SubSettings}
+--- memory ---
+		total        used        free      shared     buffers
+Mem:             1989        1508         480           1           8
